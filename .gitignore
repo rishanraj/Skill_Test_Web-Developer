@@ -1,0 +1,17 @@
+#Python cache
+__pycache__/
+*.py[cod]
+
+#Django local databse & uploaded media
+db.sqlite3
+media/
+
+#Environments/SECRETS
+.env
+
+#Virtual Environments
+venv/
+.venv/
+
+#VS Code setting
+.vscode/

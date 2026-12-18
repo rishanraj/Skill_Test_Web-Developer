@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ notice.title }}{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <h2 class="card-title">{{ notice.title }}</h2>
+        <!-- TODO (Q6c): Show notice.department badge here if notice.department exists -->
+        {% if notice.department %}
+            <span class="badge bg-secondary">{{ notice.department.name }}</span>
+        {% endif %}
+        <p class="text-muted small">Contact: {{ notice.contact_email }} | Posted: {{ notice.created_at|date:"d M Y H:i" }}</p>
+        <hr>
+        <p class="card-text">{{ notice.body|linebreaks }}</p>
+        <a href="{% url 'notice_list' %}" class="btn btn-secondary mt-3">Back to Notices</a>
+    </div>
+</div>
+{% endblock %}

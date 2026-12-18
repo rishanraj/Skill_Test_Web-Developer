@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}All Notices{% endblock %}
+{% block content %}
+<h1 class="mb-3">Notices</h1>
+<div class="list-group">
+    {% for notice in notices %}
+        <a href="{% url 'notice_detail' notice.pk %}" class="list-group-item list-group-item-action">
+            <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1">{{ notice.title }}</h5>
+                <small class="text-muted">{{ notice.created_at|date:"d M Y" }}</small>
+            </div>
+            <!-- TODO (Q6c): Show notice.department badge here if notice.department exists -->
+            {% if notice.department %}
+                <span class="badge bg-secondary">{{ notice.department.name }}</span>
+            {% endif %}
+            <p class="mb-1 text-muted">{{ notice.body|truncatewords:20 }}</p>
+        </a>
+    {% empty %}
+        <div class="alert alert-info">No notices available.</div>
+    {% endfor %}
+</div>
+{% endblock %}
